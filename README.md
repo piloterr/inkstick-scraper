@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Inkstick Scraper API by Piloterr – scrape Inkstick data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=inkstick-scraper"><img src="images/banner.png" alt="Inkstick Scraper API by Piloterr – scrape Inkstick data as JSON" width="100%"></a>
 </p>
 
 # Inkstick Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=inkstick-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Inkstick Scraper API** lets you extract public data from Inkstick as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Inkstick Article API** — Read one Inkstick story: headline, byline, timestamps, and paragraphs.
-- **Inkstick Search API** — List Inkstick stories from the front page or a keyword.
+- **Inkstick Article API** — Get the headline, authors, dates, section, image and body text of an Inkstick story from its URL, for foreign policy research and media monitoring.
+- **Inkstick Search API** — List story titles and links from Inkstick by keyword or from its front page, to follow war, security and foreign policy coverage and pick what to read.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Inkstick Article API](#inkstick-article-api) | `/v2/inkstick/article` | 100 | Read one Inkstick story |
-| [Inkstick Search API](#inkstick-search-api) | `/v2/inkstick/search` | 100 | List Inkstick stories from the front page or a keyword. |
+| [Inkstick Article API](#inkstick-article-api) | `/v2/inkstick/article` | 100 | Get the headline, authors, dates, section, image and body text of an Inkstick story from its URL, for foreign policy research and media monitoring. |
+| [Inkstick Search API](#inkstick-search-api) | `/v2/inkstick/search` | 100 | List story titles and links from Inkstick by keyword or from its front page, to follow war, security and foreign policy coverage and pick what to read. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=inkstick-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Inkstick Article API
 
-Read one Inkstick story: headline, byline, timestamps, and paragraphs.
+Get the headline, authors, dates, section, image and body text of an Inkstick story from its URL, for foreign policy research and media monitoring.
 
 `GET | POST https://api.piloterr.com/v2/inkstick/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Inkstick story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Inkstick article URL. |
+| `query` | string | ✅ | Full URL of a story on inkstickmedia.com, such as a url value returned by Inkstick Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/inkstick/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/",
+        "query": "https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/",
     },
     timeout=120,
 )
@@ -84,13 +84,17 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type InkstickArticle = {
   url?: string;
   title?: string;
+  authors?: string[];
   section?: string;
+  image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
+  description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/",
+  "query": "https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/inkstick/article?${params}`, {
@@ -111,7 +115,7 @@ POST https://api.piloterr.com/v2/inkstick/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/"}
+{"query": "https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/"}
 ```
 </details>
 
@@ -121,14 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/",
-  "title": "Behind the Persistent Myth of the US Army’s Patriot Missiles",
-  "section": "Commentary",
-  "paragraphs": [
-    "How much 'combat value' does the Patriot missile truly have?",
-    "Immediately after the First Gulf War in 1991, the Army told President George HW Bush that its Patriot air defenses were spectacularly suc…"
+  "url": "https://inkstickmedia.com/on-the-strait-of-hormuz-oman-becomes-irans-sanctions-loophole/",
+  "title": "On the Strait of Hormuz, Oman Becomes Iran’s Sanctions Loophole",
+  "authors": [
+    "example"
   ],
-  "published_at": "2026-12-05T10:11:00+00:00"
+  "section": "Reporting",
+  "image_url": "https://inkstickmedia.com/wp-content/uploads/2.ships_sea-1920x1080.jpg",
+  "paragraphs": [
+    "As war and sanctions disrupt shipping through the Strait of Hormuz, the Omani port of Khasab has become an alternative route for goods mo…",
+    "At the waterway’s narrowest point — a 21-mile (34-kilometer) stretch of sea separating the two shores, it is possible to see firsthand th…"
+  ],
+  "updated_at": "2026-12-16T16:49:16+00:00",
+  "description": "As war and sanctions disrupt shipping through the Strait of Hormuz, the Omani port of Khasab has become an alternative route for goods mo…",
+  "published_at": "2026-12-16T09:28:00+00:00"
 }
 ```
 
@@ -136,15 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `section` | string |  |
-| `paragraphs` | string[] |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Author names credited by the page. |
+| `section` | string | Section of the magazine, such as Reporting or Commentary. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601, when the page gives one. |
+| `description` | string | Short summary published with the story. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## Inkstick Search API
 
-List Inkstick stories from the front page or a keyword.
+List story titles and links from Inkstick by keyword or from its front page, to follow war, security and foreign policy coverage and pick what to read.
 
 `GET | POST https://api.piloterr.com/v2/inkstick/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -152,8 +166,8 @@ List Inkstick stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Inkstick URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword, the URL of a page on inkstickmedia.com, or empty for the front page. |
+| `page` | number | — | Page number, starting at 1. Applies to the front page and URL lists, 20 stories per page. A keyword search has one page only. |
 
 ### Python example
 
@@ -166,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/inkstick/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://inkstickmedia.com",
+        "query": "ukraine",
     },
     timeout=120,
 )
@@ -188,13 +202,13 @@ type InkstickSearch = {
     next?: unknown;
     page?: number;
     per_page?: number;
-    total_pages?: number;
-    total_results?: number;
+    total_pages?: unknown;
+    total_results?: unknown;
   };
 };
 
 const params = new URLSearchParams({
-  "query": "https://inkstickmedia.com",
+  "query": "ukraine",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/inkstick/search?${params}`, {
@@ -215,7 +229,7 @@ POST https://api.piloterr.com/v2/inkstick/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://inkstickmedia.com"}
+{"query": "ukraine"}
 ```
 </details>
 
@@ -227,16 +241,20 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/",
-      "title": "Behind the Persistent Myth of the US Army’s Patriot Missiles"
+      "url": "https://inkstickmedia.com/highlights-from-inksticks-year-in-books-2026-edition/",
+      "title": "Highlights from Inkstick’s Year in Books, 2026 Edition"
+    },
+    {
+      "url": "https://inkstickmedia.com/deep-dive-as-us-aid-to-ukraine-collapsed-germany-stepped-in/",
+      "title": "Deep Dive: As US Aid to Ukraine Collapsed, Germany Stepped In"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 19,
-    "total_pages": 1,
-    "total_results": 19
+    "per_page": 36,
+    "total_pages": null,
+    "total_results": null
   }
 }
 ```
@@ -245,15 +263,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories of the page, each with title, url and, when the link holds a picture, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (number of stories returned), total_results and total_pages (null for a keyword search) and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | integer |  |
-| `pagination.total_results` | integer |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Code examples in other languages
 
@@ -282,7 +300,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Inkstick plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Inkstick plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=inkstick-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -298,11 +316,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/inkstick/article` **100**, `/v2/inkstick/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/inkstick/article` **100**, `/v2/inkstick/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=inkstick-scraper) for plans.
 
 ### What data does the Inkstick API return?
 
-Each endpoint returns structured JSON: **Inkstick Article** — `url`, `title`, `section`, `paragraphs`, `published_at`; **Inkstick Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **Inkstick Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Inkstick Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Inkstick results?
 
@@ -341,20 +359,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=inkstick-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=inkstick-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=inkstick-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=inkstick-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Inkstick is a trademark of its respective owner. This repository is not affiliated with or endorsed by Inkstick. Examples are released under the MIT license.</sub>

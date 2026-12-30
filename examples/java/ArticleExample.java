@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/");
+        String query = "query=" + enc("https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/inkstick/article?" + query))

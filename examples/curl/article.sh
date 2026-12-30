@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/inkstick/article" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/
+  --data-urlencode query=https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/

@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/inkstick/article")
-uri.query = URI.encode_www_form('query' => 'https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/')
+uri.query = URI.encode_www_form('query' => 'https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

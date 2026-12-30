@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/",
+  "query": "https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/inkstick/article?${params}`, {

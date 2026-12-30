@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/',
+    'query' => 'https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/inkstick/article?' . $params);

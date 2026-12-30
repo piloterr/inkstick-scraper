@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://inkstickmedia.com/behind-the-persistent-myth-of-the-us-armys-patriot-missiles/")
+	params.Set("query", "https://inkstickmedia.com/what-iron-man-teaches-us-about-disarmament/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/inkstick/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
